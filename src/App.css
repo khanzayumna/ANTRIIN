@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #18243a;
+  background: #f5f7fb;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.app-shell { min-height: 100vh; }
+
+.sidebar {
+  width: 245px;
+  background: #101d35;
+  color: white;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 55px; }
+.brand-icon {
+  width: 43px; height: 43px; border-radius: 13px;
+  background: #dbe9ff; color: #14294b;
+  display: grid; place-items: center;
+  font: 800 25px Manrope;
+}
+.brand h2 { margin: 0; font: 800 21px Manrope; letter-spacing: 1px; }
+.brand h2 span { color: #78aaff; }
+.brand small { color: #94a5c0; font-size: 9px; letter-spacing: 1.5px; }
+
+.side-label { color: #7587a5; font-size: 10px; letter-spacing: 1.5px; margin: 0 10px 15px; }
+
+.nav-item {
+  background: transparent; color: #aebbd0; border: 0;
+  padding: 13px 14px; border-radius: 9px; text-align: left;
+  display: flex; align-items: center; gap: 13px;
+  margin-bottom: 7px; font-size: 13px;
+}
+.nav-item span { font-size: 18px; width: 22px; text-align: center; }
+.nav-item.active { background: #263b5d; color: white; }
+.nav-item:hover { background: #263b5d; color: white; }
+
+.sidebar-bottom {
+  margin-top: auto; padding: 16px 8px;
+  border-top: 1px solid #293b56;
+  display: flex; gap: 10px; align-items: center;
+}
+.sidebar-bottom strong, .sidebar-bottom small { display: block; font-size: 11px; }
+.sidebar-bottom small { color: #91a2bd; margin-top: 4px; }
+.online-dot { width: 8px; height: 8px; border-radius: 50%; background: #55d6a0; }
+
+.main-content { margin-left: 245px; padding: 32px 42px; max-width: 1600px; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+.breadcrumb { font-size: 10px; color: #8995a9; letter-spacing: 1px; margin-bottom: 8px; }
+.topbar h1 { font: 800 26px Manrope; margin: 0; }
+.admin-profile { display: flex; align-items: center; gap: 11px; }
+.avatar {
+  width: 39px; height: 39px; border-radius: 50%;
+  background: #e3ecfa; color: #23436e;
+  display: grid; place-items: center; font-weight: 800;
+}
+.admin-profile strong, .admin-profile small { display: block; font-size: 12px; }
+.admin-profile small { color: #8793a7; margin-top: 4px; }
+
+.welcome {
+  background: linear-gradient(110deg, #142744, #284a77);
+  border-radius: 17px; padding: 35px 38px;
+  color: white; display: flex; align-items: center;
+  justify-content: space-between; overflow: hidden;
+}
+.eyebrow { font-size: 9px; letter-spacing: 1.7px; font-weight: 700; color: #86a9db; }
+.welcome h2 { font: 800 25px Manrope; margin: 12px 0 8px; }
+.welcome p { color: #c0cfe2; font-size: 12px; margin: 0; }
+.welcome-mark { font: 800 95px Manrope; color: #ffffff20; padding-right: 20px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; margin: 25px 0; }
+.stat-card {
+  background: white; border: 1px solid #e9edf4;
+  padding: 21px; border-radius: 13px;
+}
+.stat-card span { display: block; color: #778398; font-size: 12px; }
+.stat-card strong { display: block; font: 800 29px Manrope; margin: 10px 0 5px; }
+.stat-card small { color: #9aa4b4; font-size: 10px; }
+
+.content-panel { background: white; border: 1px solid #e9edf4; border-radius: 15px; padding: 26px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; gap: 15px; }
+.panel-heading h2 { font: 800 19px Manrope; margin: 8px 0 5px; }
+.panel-heading p { font-size: 11px; color: #8995a7; margin: 0; }
+.primary-button {
+  border: 0; background: #18365d; color: white;
+  border-radius: 8px; padding: 12px 17px; font-size: 11px; font-weight: 700;
+}
+.primary-button:hover { background: #2b5688; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; min-width: 620px; }
+th { color: #99a3b2; font-size: 9px; letter-spacing: 1px; padding: 14px 12px; border-bottom: 1px solid #edf0f5; }
+td { font-size: 11px; padding: 17px 12px; border-bottom: 1px solid #f0f2f6; }
+.ticket-number { color: #294b78; font-size: 13px; }
+
+.status { padding: 6px 9px; border-radius: 20px; font-size: 9px; font-weight: 700; }
+.status.menunggu { color: #a87921; background: #fff4dc; }
+.status.dipanggil { color: #2868b5; background: #e7f1ff; }
+.status.selesai { color: #23835a; background: #e3f6ed; }
+
+.action-button { background: #eaf1fb; color: #254b7b; border: 0; border-radius: 6px; padding: 8px 12px; font-size: 10px; font-weight: 700; }
+.action-button.finish { background: #e2f5eb; color: #24734e; }
+.done-label { color: #27805a; font-size: 10px; }
+.preview-note { color: #9ba5b4; font-size: 10px; margin-top: 19px; }
+footer { display: flex; justify-content: space-between; color: #9aa5b4; font-size: 9px; padding: 28px 3px; }
+
+@media (max-width: 900px) {
+  .sidebar { width: 190px; padding: 24px 13px; }
+  .main-content { margin-left: 190px; padding: 25px 20px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .sidebar { position: static; width: 100%; height: auto; padding: 15px; }
+  .brand { margin-bottom: 17px; }
+  .side-label, .sidebar-bottom { display: none; }
+  .sidebar { flex-direction: row; flex-wrap: wrap; gap: 5px; }
+  .brand { width: 100%; }
+  .nav-item { padding: 9px; margin: 0; font-size: 10px; }
+  .nav-item span { display: none; }
+  .main-content { margin: 0; padding: 19px 13px; }
+  .topbar { margin-bottom: 20px; }
+  .topbar h1 { font-size: 21px; }
+  .admin-profile strong { font-size: 10px; }
+  .admin-profile small { font-size: 9px; }
+  .welcome { padding: 25px 20px; }
+  .welcome h2 { font-size: 20px; }
+  .welcome p { line-height: 1.6; }
+  .welcome-mark { font-size: 55px; padding: 0; }
+  .stats-grid { gap: 10px; }
+  .stat-card { padding: 15px; }
+  .stat-card strong { font-size: 25px; }
+  .content-panel { padding: 16px 12px; }
+  .panel-heading { align-items: flex-start; flex-direction: column; }
+  footer { gap: 10px; flex-wrap: wrap; }
+}
